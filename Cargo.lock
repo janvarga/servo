@@ -8264,6 +8264,8 @@ dependencies = [
  "tokio",
  "tracing",
  "url",
+ "vedro-rdb",
+ "vedro-sql",
  "vedro-sqlite",
  "webrender",
  "webrender_api",

@@ -6,6 +6,7 @@ use std::path::PathBuf;
 use std::sync::Arc;
 use std::thread;
 
+use log::{info, warn};
 use profile_traits::mem::ProfilerChan as MemProfilerChan;
 use servo_base::generic_channel::GenericSender;
 use servo_config::pref;
@@ -110,14 +111,21 @@ fn run_sql_conformance_check(storage_directory: PathBuf, sql_provider: Arc<dyn P
                 Ok(dir) => dir,
                 Err(error) => {
                     println!("SQL conformance: could not create a temporary directory: {error}");
+                    warn!("SQL conformance2: could not create a temporary directory: {error}");
                     return;
                 },
             };
             let report = conformance::run(&sql_provider, dir.path());
             for check in &report.checks {
                 match &check.result {
-                    Ok(()) => println!("SQL conformance: {}: ok", check.name),
-                    Err(error) => println!("SQL conformance: {}: FAILED: {error}", check.name),
+                    Ok(()) => {
+                        println!("SQL conformance: {}: ok", check.name);
+                        info!("SQL conformance2: {}: ok", check.name);
+                    },
+                    Err(error) => {
+                        println!("SQL conformance: {}: FAILED: {error}", check.name);
+                        warn!("SQL conformance2: {}: FAILED: {error}", check.name);
+                    },
                 }
             }
             let failed = report
@@ -127,9 +135,17 @@ fn run_sql_conformance_check(storage_directory: PathBuf, sql_provider: Arc<dyn P
                 .count();
             if failed == 0 {
                 println!("SQL conformance: all {} checks passed", report.checks.len());
+                info!(
+                    "SQL conformance2: all {} checks passed",
+                    report.checks.len()
+                );
             } else {
                 println!(
                     "SQL conformance: {failed} of {} checks failed",
+                    report.checks.len()
+                );
+                warn!(
+                    "SQL conformance2: {failed} of {} checks failed",
                     report.checks.len()
                 );
             }

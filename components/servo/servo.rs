@@ -100,6 +100,7 @@ use storage::{DataDirectory, new_storage_threads};
 use storage_traits::StorageThreads;
 #[cfg(feature = "multiprocess")]
 use style::global_style_data::StyleThreadPool;
+#[cfg(not(target_env = "ohos"))]
 use vedro_sqlite::SqliteProvider;
 #[cfg(feature = "webxr")]
 use webxr::WebXrRegistry;
@@ -1148,7 +1149,16 @@ impl Servo {
             mem_profiler_chan.clone(),
             &storage_directory,
             &private_storage_directory,
-            Arc::new(SqliteProvider),
+            {
+                #[cfg(target_env = "ohos")]
+                {
+                    Arc::new(vedro_rdb::RdbProvider)
+                }
+                #[cfg(not(target_env = "ohos"))]
+                {
+                    Arc::new(SqliteProvider)
+                }
+            },
         );
 
         create_constellation(

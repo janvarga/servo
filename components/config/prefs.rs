@@ -645,7 +645,7 @@ impl Preferences {
             perf_thread_boost_enabled: true,
             session_history_max_length: 20,
             shell_background_color_rgba: [1.0, 1.0, 1.0, 1.0],
-            storage_sql_conformance_check: false,
+            storage_sql_conformance_check: true,
             log_filter: String::new(),
             thread_pool_workers_max: 4,
             thread_pool_async_runtime_workers_max: 6,
