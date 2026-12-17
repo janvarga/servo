@@ -2,6 +2,8 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 
+use std::sync::Arc;
+
 use profile::mem as profile_mem;
 use servo_base::generic_channel as base_channel;
 use servo_base::generic_channel::GenericSend;
@@ -11,6 +13,7 @@ use servo_url::{ImmutableOrigin, ServoUrl};
 use storage::DataDirectory;
 use storage_traits::StorageThreads;
 use storage_traits::webstorage_thread::{WebStorageThreadMsg, WebStorageType};
+use vedro_sqlite::SqliteProvider;
 
 pub(crate) struct WebStorageTest {
     data_directory: Option<DataDirectory>,
@@ -32,6 +35,7 @@ impl WebStorageTest {
             mem_profiler_chan,
             &data_directory,
             &private_data_directory,
+            Arc::new(SqliteProvider),
         );
         (data_directory, private_data_directory, threads)
     }
@@ -64,6 +68,7 @@ impl WebStorageTest {
             mem_profiler_chan,
             &data_directory,
             &private_data_directory,
+            Arc::new(SqliteProvider),
         );
 
         Self {

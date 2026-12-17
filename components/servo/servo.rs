@@ -100,6 +100,7 @@ use storage::{DataDirectory, new_storage_threads};
 use storage_traits::StorageThreads;
 #[cfg(feature = "multiprocess")]
 use style::global_style_data::StyleThreadPool;
+use vedro_sqlite::SqliteProvider;
 #[cfg(feature = "webxr")]
 use webxr::WebXrRegistry;
 
@@ -1140,10 +1141,14 @@ impl Servo {
                 protocols.clone(),
             );
 
+        // TODO: Let embedders choose the SQL implementation used for storage,
+        // for example OpenHarmony's RDB, with a `ServoBuilder::sql_provider`
+        // method. SQLite is the default.
         let (private_storage_threads, public_storage_threads) = new_storage_threads(
             mem_profiler_chan.clone(),
             &storage_directory,
             &private_storage_directory,
+            Arc::new(SqliteProvider),
         );
 
         create_constellation(

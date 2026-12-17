@@ -39,10 +39,12 @@ tempfile = { workspace = true }
 url = { workspace = true }
 uuid = { workspace = true }
 vedro = { workspace = true }
+vedro-sql = { workspace = true }
 
 [dev-dependencies]
 profile = { workspace = true }
 servo-default-resources = { workspace = true }
+vedro-sqlite = { workspace = true }
 
 [lints]
 workspace = true
